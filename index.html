@@ -40,6 +40,37 @@
           </button>
         </div>
       </div>
+      <!-- nawigacja w Moich Drogach: manewr na górze, pozostały czas i przyciski na dole -->
+      <div class="nav-ui" id="nav-ui">
+        <div class="nav-banner" id="nav-banner" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon" id="nav-icon"></svg>
+          <div class="nav-text">
+            <b id="nav-dist" class="nav-dist"></b>
+            <span id="nav-instr" class="nav-instr"></span>
+            <span id="nav-then" class="nav-then" hidden></span>
+          </div>
+        </div>
+        <div class="nav-side">
+          <button id="nav-mute" class="fab" type="button" aria-pressed="false" aria-label="Wycisz komunikaty głosowe">
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="nav-mute-icon"></svg>
+          </button>
+          <button id="nav-overview" class="fab" type="button" aria-label="Pokaż całą trasę">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+          </button>
+          <button id="nav-follow" class="fab on" type="button" aria-pressed="true" aria-label="Śledź moją pozycję">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+          </button>
+        </div>
+        <div class="nav-bottom">
+          <div class="nav-eta">
+            <b id="nav-eta-time"></b>
+            <span id="nav-eta-rest"></span>
+            <span id="nav-eta-rec" class="nav-eta-rec" hidden></span>
+          </div>
+          <button id="nav-rec-stop" class="nav-end rec-stop" type="button" hidden>Zapisz trasę</button>
+          <button id="nav-end" class="nav-end" type="button">Zakończ</button>
+        </div>
+      </div>
       <div class="map-top">
         <div class="search-wrap">
           <form id="search-form" class="search" role="search">
@@ -107,13 +138,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Nawiguj do adresu
       </button>
       <div id="nav-row" class="nav-row" hidden>
-        <span class="label">Nawiguj do: <b id="nav-dest"></b></span>
+        <span class="label">Cel: <b id="nav-dest"></b></span>
+        <p id="nav-sum" class="nav-sum" hidden></p>
+        <label class="check" id="nav-rec-wrap" hidden><input type="checkbox" id="nav-rec"> Nagrywaj trasę podczas jazdy</label>
         <div class="nav-apps">
-          <a id="nav-google" class="nav-btn primary" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Google Maps
-          </a>
-          <a id="nav-waze" class="nav-btn" target="_blank" rel="noopener">Waze</a>
-          <a id="nav-apple" class="nav-btn" target="_blank" rel="noopener" hidden>Mapy Apple</a>
+          <button id="nav-go" class="nav-btn primary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span id="nav-go-label">Wyznacz trasę</span>
+          </button>
+          <button id="nav-cancel" class="nav-btn" type="button" hidden>Anuluj</button>
         </div>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -140,7 +172,7 @@
         <button type="button" class="pill" data-sort="name">A–Z</button>
       </div>
       <ul id="town-list" class="town-list"></ul>
-      <p id="towns-nomatch" class="empty" hidden>Żadna z Twoich miejscowości nie pasuje. Na mapie możesz wyszukać każdą miejscowość w promieniu 120 km.</p>
+      <p id="towns-nomatch" class="empty" hidden>Żadna z Twoich miejscowości nie pasuje. Na mapie możesz wyszukać każdą miejscowość i adres w Polsce.</p>
       <p id="towns-empty" class="empty">Nagraj pierwszą trasę albo zaimportuj plik GPX. Miejscowości pojawią się tu same.</p>
 
       <h2>Dane</h2>

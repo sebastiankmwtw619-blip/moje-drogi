@@ -149,6 +149,11 @@ body.map-dark .leaflet-bar a { background: #1A1D24; color: #F3F4F6; border-color
 .nav-btn[hidden] { display: none; }
 .nav-btn.primary { flex: 1.4; background: var(--accent); border-color: var(--accent); color: #fff; }
 .nav-btn svg { width: 16px; height: 16px; fill: currentColor; }
+button.nav-btn { cursor: pointer; }
+.nav-btn:disabled { opacity: .6; cursor: default; }
+.nav-sum { margin: 0; font: 700 18px/1.2 var(--font-num); font-variant-numeric: tabular-nums; }
+.nav-sum span { font: 500 13px var(--font-ui); color: var(--muted); }
+.nav-row .check { min-height: 36px; }
 .nav-start { width: 100%; flex: none; cursor: pointer; font-size: 15px; }
 .nav-start svg { fill: var(--accent); }
 .rec-row .rec { flex: 1; min-width: 0; }
@@ -432,6 +437,49 @@ body.map-full .map-top, body.map-full #view-map .sheet, body.map-full .tabbar { 
 .tool-switch[aria-checked="true"] .sw-ui { background: var(--visited); }
 .tool-switch[aria-checked="true"] .sw-ui::after { transform: translateX(18px); }
 @media (prefers-reduced-motion: reduce) { .sw-ui, .sw-ui::after { transition: none; } }
+
+/* ---------- Nawigacja w Moich Drogach ---------- */
+.nav-ui { display: none; }
+body.nav-on .nav-ui { display: block; }
+body.nav-on .map-top, body.nav-on #view-map .sheet, body.nav-on .tabbar, body.nav-on .full-ui { display: none; }
+.nav-banner {
+  position: absolute; z-index: 600; display: flex; align-items: center; gap: 14px;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+  background: #14532D; color: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.nav-banner.off { background: #7C2D12; }
+.nav-banner.done { background: var(--accent); }
+.nav-icon { width: 52px; height: 52px; flex-shrink: 0; stroke-width: 2.4; }
+.nav-icon text { fill: currentColor; stroke: none; font: 700 8px var(--font-ui); }
+.nav-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.nav-dist { font: 700 30px/1 var(--font-num); font-variant-numeric: tabular-nums; }
+.nav-instr { font: 600 17px/1.25 var(--font-ui); }
+.nav-then { font-size: 13px; opacity: .85; }
+.nav-side {
+  position: absolute; z-index: 600; display: flex; flex-direction: column; gap: 8px;
+  right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+}
+.nav-bottom {
+  position: absolute; z-index: 600; display: flex; align-items: center; gap: 8px;
+  left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  background: var(--surface); border-radius: 18px; padding: 10px 10px 10px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+.nav-eta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nav-eta b { font: 700 22px/1.1 var(--font-num); font-variant-numeric: tabular-nums; color: var(--visited); }
+.nav-eta span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-eta .nav-eta-rec { color: var(--now); font-weight: 600; }
+.nav-end {
+  height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--danger); color: #fff;
+  font-weight: 600; font-size: 15px; cursor: pointer; flex-shrink: 0;
+}
+.nav-end.rec-stop { background: var(--ink-btn); color: var(--ink-btn-fg); }
+.nav-bottom.done { flex-wrap: wrap; }
+.nav-bottom.done .nav-eta { flex: 1 1 100%; }
+.nav-bottom.done .nav-end { flex: 1; }
+.nav-bottom.done #nav-end.keep { background: var(--surface); color: var(--fg); border: 2px solid var(--line); }
+body.nav-done .nav-side { display: none; }
 
 /* NA KOŃCU PLIKU: ukryte elementy znikają zawsze, nawet gdy ich styl ustawia display: flex/grid
    (np. karta udostępnionej trasy po stuknięciu ✕) */
