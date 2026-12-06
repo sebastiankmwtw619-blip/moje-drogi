@@ -138,7 +138,7 @@ function drawTrips() {
 // Twoja pozycja: strzałka w kierunku jazdy. Kierunek bierzemy z GPS (heading, gdy jedziesz),
 // a gdy przeglądarka go nie podaje, liczymy go z przesunięcia od poprzedniego punktu.
 let courseAnchor = null, lastCourse = null, shownCourse = null;
-const POS_HTML = '<div class="pos-me"><svg class="pos-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 21 L12 16.5 L4 21 Z"/></svg><div class="pos-dot"></div></div>';
+const POS_HTML = '<div class="pos-me"><svg class="pos-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 21 L12 16.5 L4 21 Z"/></svg></div>';
 function bearing(a, b) {
   const r = Math.PI / 180;
   const y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r);
@@ -151,6 +151,26 @@ function updateCourse(c) {
   if (!courseAnchor) { courseAnchor = p; return; }
   if (dist(courseAnchor, p) >= Math.max(10, (c.accuracy || 10) * 0.8)) { lastCourse = bearing(courseAnchor, p); courseAnchor = p; }
 }
+// Na postoju strzałka pokazuje kierunek z kompasu, jeśli przeglądarka go podaje bez pytania
+// (Android: deviceorientationabsolute, Safari: webkitCompassHeading).
+let compass = null, moving = false;
+function onCompass(e) {
+  const deg = e.webkitCompassHeading ?? (e.absolute && e.alpha != null ? (360 - e.alpha) % 360 : null);
+  if (deg == null || !Number.isFinite(deg)) return;
+  compass = deg;
+  // obracamy dopiero przy zmianie o 4°, żeby strzałka nie drgała
+  if (!moving && (shownCourse == null || Math.abs(((deg - shownCourse + 540) % 360) - 180) >= 4)) turnArrow();
+}
+addEventListener('deviceorientationabsolute', onCompass);
+addEventListener('deviceorientation', (e) => { if (e.webkitCompassHeading != null) onCompass(e); });
+function turnArrow() {
+  const me = posMarker?.getElement()?.querySelector('.pos-me');
+  if (!me) return;
+  const want = !moving && compass != null ? compass : lastCourse ?? compass ?? 0;
+  // obrót najkrótszą drogą (np. 350° → 10° to +20°, nie −340°)
+  shownCourse = shownCourse == null ? want : shownCourse + ((want - shownCourse + 540) % 360) - 180;
+  me.style.transform = `rotate(${shownCourse}deg)`;
+}
 function showPos(c) {
   const lat = c.latitude, lon = c.longitude, acc = c.accuracy;
   updateCourse(c);
@@ -161,15 +181,8 @@ function showPos(c) {
     posMarker.setLatLng([lat, lon]);
     accCircle.setLatLng([lat, lon]).setRadius(acc);
   }
-  const me = posMarker.getElement()?.querySelector('.pos-me');
-  if (me) {
-    me.classList.toggle('has-course', lastCourse != null);
-    if (lastCourse != null) {
-      // obrót najkrótszą drogą (np. 350° → 10° to +20°, nie −340°)
-      shownCourse = shownCourse == null ? lastCourse : shownCourse + ((lastCourse - shownCourse + 540) % 360) - 180;
-      me.style.transform = `rotate(${shownCourse}deg)`;
-    }
-  }
+  moving = (c.speed ?? 0) > 0.7;
+  turnArrow();
   if (state.follow) map.setView([lat, lon], followZoom(), { animate: true });
   navOnPos(c);
 }
@@ -1923,6 +1936,7 @@ async function fetchRoute(from, to, heading) {
   const body = {
     locations: [start, { lat: +to[0].toFixed(6), lon: +to[1].toFixed(6) }],
     costing: 'auto',
+    costing_options: { auto: { shortest: true } }, // najkrótsza droga, nie najszybsza
     directions_options: { language: 'pl-PL', units: 'kilometers' },
   };
   nav.req?.abort();

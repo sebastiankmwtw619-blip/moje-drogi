@@ -12,7 +12,7 @@ Aplikacja w przeglądarce telefonu (PWA). Nagrywa trasy z GPS, rysuje przejechan
 - Pozycja GPS jest zapisywana co najmniej co 8 m. Odczyty z dokładnością gorszą niż ±35 m są pomijane.
 - Po zakończeniu trasy co ~200 m aplikacja pyta Nominatim (OpenStreetMap) o ulicę i miejscowość, najwyżej 1 zapytanie na sekundę. Długa trasa (100 km) rozpoznaje się ok. 10 minut, gdy aplikacja jest otwarta. Wyniki zostają w pamięci, więc ponowne przejazdy tą samą drogą idą szybko.
 - „Policz wszystkie ulice” pobiera z Overpass API listę nazwanych ulic w granicach administracyjnych miejscowości. Aplikacja zawsze pokazuje, w jakich granicach liczyła.
-- Trasy do nawigacji wyznacza Valhalla (serwer tras OpenStreetMap prowadzony przez FOSSGIS), więc nawigacja wymaga internetu. Serwer dostaje tylko punkt startu i celu.
+- Trasy do nawigacji wyznacza Valhalla (serwer tras OpenStreetMap prowadzony przez FOSSGIS), więc nawigacja wymaga internetu. Wyznaczana jest najkrótsza droga samochodem (nie najszybsza). Serwer dostaje tylko punkt startu i celu.
 - Wszystkie dane są tylko na telefonie (IndexedDB). Kopia zapasowa to plik `.json`.
 
 ## Uruchomienie
