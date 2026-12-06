@@ -176,10 +176,25 @@ function turnArrow() {
 // Widok z trzeciej osoby (gdy mapa śledzi pozycję): mapa pochylona i obrócona tak, że jedziesz „w górę”
 // ekranu, a ty jesteś w dolnej części. Leaflet tego nie umie, więc obracamy i pochylamy cały element
 // mapy w CSS; mapa jest wtedy większa od ekranu, żeby po obrocie nie było pustych rogów.
+let pref3d = true;
+try { pref3d = localStorage.getItem('view3d') !== '0'; } catch {}
+function set3d(on, init = false) {
+  pref3d = on;
+  try { localStorage.setItem('view3d', on ? '1' : '0'); } catch {}
+  for (const b of document.querySelectorAll('.btn-3d')) {
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.firstElementChild.textContent = on ? '3D' : '2D';
+    b.setAttribute('aria-label', on ? 'Widok 3D z trzeciej osoby. Stuknij, żeby przełączyć na płaską mapę.' : 'Płaska mapa. Stuknij, żeby przełączyć na widok 3D z trzeciej osoby.');
+  }
+  if (init) return;
+  if (on && !state.follow) setFollow(true); // 3D działa przy śledzeniu pozycji
+  else apply3d();
+}
 function apply3d() {
   if (!map) return;
   const el = $('#map'), wrap = el.parentElement;
-  const on = !!(state.follow && posMarker);
+  const on = !!(pref3d && state.follow && posMarker);
   if (on !== document.body.classList.contains('view3d')) {
     if (on) wrap.style.setProperty('--side', side3d(wrap) + 'px');
     document.body.classList.toggle('view3d', on);
@@ -2305,6 +2320,8 @@ $('#nav-overview').addEventListener('click', () => {
   map.fitBounds(L.latLngBounds(nav.route.pts.slice(nav.seg)), { paddingTopLeft: [30, 150], paddingBottomRight: [70, 110], maxZoom: 17 });
 });
 $('#nav-follow').addEventListener('click', () => setFollow(true));
+for (const b of document.querySelectorAll('.btn-3d')) b.addEventListener('click', () => set3d(!pref3d));
+set3d(pref3d, true);
 
 $('#btn-rec').addEventListener('click', () => (state.rec ? stopRec() : startRec()));
 $('#btn-pause').addEventListener('click', () => (state.rec?.paused ? resumeRec() : pauseRec()));

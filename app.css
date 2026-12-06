@@ -119,6 +119,7 @@ body.view3d .map-attr3d { display: block; }
   font: 700 9px var(--font-ui); letter-spacing: .02em; color: var(--muted);
 }
 .fab.theme svg { margin-top: -8px; }
+.fab-text { font: 800 15px var(--font-ui); letter-spacing: .02em; }
 
 /* ---------- Ciemna mapa: te same mapy OpenStreetMap z odwróconymi kolorami ---------- */
 body.map-dark #map, body.map-dark .d-map { background: #1B1F24; }
