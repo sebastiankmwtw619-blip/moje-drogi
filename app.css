@@ -42,7 +42,21 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .view.active { display: flex; flex-direction: column; }
 
 /* ---------- Mapa ---------- */
-.map-wrap { flex: 1; min-height: 0; position: relative; }
+.map-wrap { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+/* widok z trzeciej osoby: ty w 3/4 wysokości, mapa pochylona, brzegi rozmyte w „horyzont” */
+body.view3d .map-wrap { perspective: 1400px; perspective-origin: 50% 75%; background: linear-gradient(#DCE6EE, #E9ECE6 40%); }
+body.map-dark.view3d .map-wrap { background: linear-gradient(#0F141A, #1B1F24 40%); }
+body.view3d #map {
+  inset: auto; left: calc(50% - var(--side) / 2); top: calc(75% - var(--side) / 2); width: var(--side); height: var(--side);
+  transform: rotateX(42deg) rotate(var(--rot, 0deg)); transition: transform .5s ease-out;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+}
+body.view3d #map .leaflet-control-container { display: none; }
+.map-attr3d { display: none; position: absolute; z-index: 400; right: 0; bottom: 0; padding: 1px 5px; font-size: 11px; background: rgba(255,255,255,.75); color: #333; }
+.map-attr3d a { color: inherit; }
+body.view3d .map-attr3d { display: block; }
+@media (prefers-reduced-motion: reduce) { body.view3d #map { transition: none; } }
 #map { position: absolute; inset: 0; background: #E9ECE6; }
 .map-top {
   position: absolute; z-index: 500; left: 0; right: 0;

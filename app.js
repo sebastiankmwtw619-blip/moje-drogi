@@ -117,7 +117,8 @@ function setStatus(msg) { $('#status').textContent = msg || ''; }
 /* ---------------- Mapa ---------------- */
 let map, visitedLayer, recLine, posMarker, accCircle;
 function initMap() {
-  map = L.map('map', { preferCanvas: true, zoomControl: false, attributionControl: true }).setView(KRAKOW, 9);
+  // mały margines płótna: w widoku 3D mapa jest duża, a Safari nie narysuje płótna większego niż ~16 mln pikseli
+  map = L.map('map', { preferCanvas: true, renderer: L.canvas({ padding: 0.05 }), zoomControl: false, attributionControl: true }).setView(KRAKOW, 9);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -170,7 +171,33 @@ function turnArrow() {
   // obrót najkrótszą drogą (np. 350° → 10° to +20°, nie −340°)
   shownCourse = shownCourse == null ? want : shownCourse + ((want - shownCourse + 540) % 360) - 180;
   me.style.transform = `rotate(${shownCourse}deg)`;
+  apply3d();
 }
+// Widok z trzeciej osoby (gdy mapa śledzi pozycję): mapa pochylona i obrócona tak, że jedziesz „w górę”
+// ekranu, a ty jesteś w dolnej części. Leaflet tego nie umie, więc obracamy i pochylamy cały element
+// mapy w CSS; mapa jest wtedy większa od ekranu, żeby po obrocie nie było pustych rogów.
+function apply3d() {
+  if (!map) return;
+  const el = $('#map'), wrap = el.parentElement;
+  const on = !!(state.follow && posMarker);
+  if (on !== document.body.classList.contains('view3d')) {
+    if (on) wrap.style.setProperty('--side', side3d(wrap) + 'px');
+    document.body.classList.toggle('view3d', on);
+    map.invalidateSize({ animate: false });
+    if (on) map.setView(posMarker.getLatLng(), followZoom(), { animate: false });
+  }
+  el.style.setProperty('--rot', on ? -(shownCourse ?? 0) + 'deg' : '0deg');
+}
+const side3d = (wrap) => Math.min(1800, Math.round(Math.max(wrap.clientWidth, wrap.clientHeight) * 2.1));
+// obszar mapy się zmienia (nawigacja, pełny ekran, obrót telefonu) → większa mapa 3D
+new ResizeObserver(() => {
+  if (!map || !document.body.classList.contains('view3d')) return;
+  const wrap = $('#map').parentElement, side = side3d(wrap) + 'px';
+  if (wrap.style.getPropertyValue('--side') === side) return;
+  wrap.style.setProperty('--side', side);
+  map.invalidateSize({ animate: false });
+  if (posMarker) map.setView(posMarker.getLatLng(), followZoom(), { animate: false });
+}).observe(document.querySelector('.map-wrap'));
 function showPos(c) {
   const lat = c.latitude, lon = c.longitude, acc = c.accuracy;
   updateCourse(c);
@@ -189,6 +216,7 @@ function showPos(c) {
 const followZoom = () => (nav.active ? nav.zoom : FOLLOW_ZOOM);
 function setFollow(on) {
   state.follow = on;
+  apply3d();
   if (on && posMarker && map) map.setView(posMarker.getLatLng(), followZoom()); // wróć do siebie w stałym przybliżeniu
   for (const b of [$('#btn-follow'), $('#btn-full-follow'), $('#nav-follow')]) {
     b.classList.toggle('on', on);
