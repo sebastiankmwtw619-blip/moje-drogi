@@ -24,7 +24,7 @@
     <div class="map-wrap">
       <div id="map"></div>
       <div class="map-attr3d">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
-      <!-- tryb pełnoekranowy: tylko wyjście, śledzenie pozycji i (podczas nagrywania) mały pasek -->
+      <!-- tryb pełnoekranowy: tylko wyjście, śledzenie pozycji i widok 3D -->
       <div class="full-ui" id="full-ui">
         <div class="full-btns">
           <button id="btn-full-exit" class="fab" type="button" aria-label="Zamknij pełny ekran mapy">
@@ -34,12 +34,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
           </button>
           <button class="fab btn-3d on" type="button" aria-pressed="true" aria-label="Widok 3D z trzeciej osoby. Stuknij, żeby przełączyć na płaską mapę."><span class="fab-text">3D</span></button>
-        </div>
-        <div class="full-rec" id="full-rec" hidden>
-          <span class="rec-info" id="full-rec-info" aria-live="polite"></span>
-          <button id="btn-full-pause" class="fab" type="button" aria-label="Wstrzymaj nagrywanie">
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="full-pause-icon"><path d="M9 5v14M15 5v14"/></svg>
-          </button>
         </div>
       </div>
       <!-- nawigacja w Moich Drogach: manewr na górze, pozostały czas i przyciski na dole -->
@@ -68,9 +62,7 @@
           <div class="nav-eta">
             <b id="nav-eta-time"></b>
             <span id="nav-eta-rest"></span>
-            <span id="nav-eta-rec" class="nav-eta-rec" hidden></span>
           </div>
-          <button id="nav-rec-stop" class="nav-end rec-stop" type="button" hidden>Zapisz trasę</button>
           <button id="nav-end" class="nav-end" type="button">Zakończ</button>
         </div>
       </div>
@@ -86,14 +78,7 @@
           </form>
           <ul id="results" class="results" hidden></ul>
         </div>
-        <div class="chips">
-          <span class="chip"><i class="sw sw-visited"></i>Przejechane</span>
-          <span class="chip"><i class="sw sw-now"></i>Bieżąca trasa</span>
-        </div>
         <div class="map-btns">
-          <button id="btn-layer" class="fab on" type="button" aria-pressed="true" aria-label="Pokaż lub ukryj przejechane drogi">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
-          </button>
           <button id="btn-follow" class="fab on" type="button" aria-pressed="true" aria-label="Śledź moją pozycję">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
           </button>
@@ -109,42 +94,12 @@
       </div>
     </div>
     <div class="sheet">
-      <div class="sheet-head">
-        <div class="sheet-title">
-          <span class="label" id="sheet-label">Jeszcze brak przejazdów</span>
-          <span class="big" id="sheet-big">0 ulic</span>
-        </div>
-        <button class="link" id="sheet-details" type="button">Szczegóły →</button>
-      </div>
-      <div class="stats3">
-        <div><b id="st-km">0 km</b><span>w tej miejscowości</span></div>
-        <div><b id="st-towns">0</b><span>miejscowości</span></div>
-        <div><b id="st-total">0 km</b><span>wszystkie trasy</span></div>
-      </div>
-      <section id="ns-card" class="ns-card" hidden aria-labelledby="ns-title">
-        <div class="ns-head">
-          <h2 id="ns-title">Nowe ulice z tej trasy</h2>
-          <button id="ns-close" class="q-clear" type="button" aria-label="Zamknij podsumowanie trasy">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-        <ul id="ns-list" class="ns-list"></ul>
-      </section>
-      <p id="rec-info" class="rec-info" hidden><span id="rec-state">Nagrywanie</span> · <span id="rec-time">0:00</span> · <span id="rec-km">0 km</span></p>
-      <div class="rec-row">
-        <button id="btn-pause" class="rec pause" type="button" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true" id="pause-icon"><path d="M9 5v14M15 5v14"/></svg>
-          <span id="pause-label">Wstrzymaj</span>
-        </button>
-        <button id="btn-rec" class="rec" type="button"><span class="dot"></span><span id="rec-label">Rozpocznij nagrywanie trasy</span></button>
-      </div>
       <button id="nav-start" class="nav-btn nav-start" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Nawiguj do adresu
       </button>
       <div id="nav-row" class="nav-row" hidden>
         <span class="label">Cel: <b id="nav-dest"></b></span>
         <p id="nav-sum" class="nav-sum" hidden></p>
-        <label class="check" id="nav-rec-wrap" hidden><input type="checkbox" id="nav-rec"> Nagrywaj trasę podczas jazdy</label>
         <div class="nav-apps">
           <button id="nav-go" class="nav-btn primary" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span id="nav-go-label">Wyznacz trasę</span>
@@ -155,243 +110,7 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </div>
   </section>
-
-  <!-- 2. MIEJSCOWOŚCI -->
-  <section id="view-towns" class="view" aria-label="Miejscowości">
-    <div class="page">
-      <h1>Moje miejscowości</h1>
-      <div class="search page-search">
-        <label for="town-filter" class="sr-only">Filtruj moje miejscowości</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="town-filter" type="search" placeholder="Filtruj moje miejscowości" autocomplete="off">
-      </div>
-      <div class="tiles">
-        <div class="tile"><b id="t-towns">0</b><span>miejscowości</span></div>
-        <div class="tile"><b id="t-km">0 km</b><span>przejechane</span></div>
-        <div class="tile"><b id="t-streets">0</b><span>ulic odkrytych</span></div>
-      </div>
-      <div class="filters" role="group" aria-label="Sortowanie">
-        <button type="button" class="pill on" data-sort="last">Ostatnio</button>
-        <button type="button" class="pill" data-sort="streets">Najwięcej ulic</button>
-        <button type="button" class="pill" data-sort="name">A–Z</button>
-      </div>
-      <ul id="town-list" class="town-list"></ul>
-      <p id="towns-nomatch" class="empty" hidden>Żadna z Twoich miejscowości nie pasuje. Na mapie możesz wyszukać każdą miejscowość i adres w Polsce.</p>
-      <p id="towns-empty" class="empty">Nagraj pierwszą trasę albo zaimportuj plik GPX. Miejscowości pojawią się tu same.</p>
-
-      <h2>Dane</h2>
-      <div class="tools">
-        <button id="btn-trips" class="tool" type="button">Nagrane trasy</button>
-        <button id="btn-notify" class="tool tool-switch" type="button" role="switch" aria-checked="false">
-          <span>Powiadomienia o nowych ulicach</span><span class="sw-ui" aria-hidden="true"></span>
-        </button>
-        <p id="notify-hint" class="fine" hidden></p>
-        <label class="tool">Importuj trasy GPX<input id="in-gpx" type="file" accept=".gpx,application/gpx+xml" multiple></label>
-        <button id="btn-export" class="tool" type="button">Zapisz kopię zapasową</button>
-        <label class="tool">Wczytaj kopię zapasową<input id="in-backup" type="file" accept=".json,application/json"></label>
-      </div>
-      <p class="fine">Trasy są zapisane tylko na tym telefonie. Rób co jakiś czas kopię zapasową.</p>
-    </div>
-  </section>
-
-  <!-- 3. WSZYSTKIE ULICE W JEDNYM MIEJSCU -->
-  <section id="view-streets" class="view" aria-label="Wszystkie przejechane ulice">
-    <div class="page">
-      <h1>Przejechane ulice</h1>
-      <div class="tiles">
-        <div class="tile"><b id="s-count">0</b><span>ulic</span></div>
-        <div class="tile"><b id="s-towns">0</b><span>miejscowości</span></div>
-        <div class="tile"><b id="s-districts">0</b><span>osiedli</span></div>
-      </div>
-      <div class="search page-search">
-        <label for="street-filter" class="sr-only">Szukaj ulicy, osiedla lub miejscowości</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="street-filter" type="search" placeholder="Szukaj ulicy, osiedla lub miejscowości" autocomplete="off">
-      </div>
-      <button id="btn-csv" class="tool" type="button">Zapisz listę ulic (CSV, Excel)</button>
-      <p id="streets-empty" class="empty">Tu zbiorą się wszystkie ulice, którymi przejedziesz, pogrupowane według miejscowości i osiedli.</p>
-      <p id="streets-nomatch" class="empty" hidden>Nie znalazłem takiej ulicy wśród przejechanych.</p>
-      <div id="all-streets" class="all-streets"></div>
-    </div>
-  </section>
-
-  <!-- NAGRANE TRASY (z ekranu Miejscowości › Dane) -->
-  <section id="view-trips" class="view" aria-label="Nagrane trasy">
-    <div class="page">
-      <div class="town-head">
-        <button id="btn-trips-back" class="icon-btn" type="button" aria-label="Wróć do miejscowości">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <div>
-          <h1>Nagrane trasy</h1>
-          <span class="sub" id="tr-sub"></span>
-        </div>
-      </div>
-      <div class="row-btns" id="tr-tools">
-        <button id="btn-select" class="ghost" type="button" aria-pressed="false">Zaznacz</button>
-        <button id="btn-del-all" class="ghost danger" type="button">Usuń wszystkie</button>
-      </div>
-      <div id="tr-selbar" class="selbar" hidden>
-        <span id="tr-selcount">Zaznaczono 0</span>
-        <button id="btn-sel-all" class="link" type="button">Zaznacz wszystkie</button>
-        <button id="btn-del-sel" class="del-btn" type="button" disabled>Usuń zaznaczone</button>
-      </div>
-      <p id="tr-empty" class="empty" hidden>Nie masz jeszcze nagranych tras.</p>
-      <ul id="tr-list" class="card list trips"></ul>
-      <p class="fine">Usunięcie trasy usuwa ją z mapy i ze statystyk ulic, osiedli i miejscowości. Tego nie da się cofnąć, chyba że masz kopię zapasową.</p>
-    </div>
-  </section>
-
-  <!-- UDOSTĘPNIJ: dni z trasami, przy każdym SMS / WhatsApp / więcej -->
-  <section id="view-sharetab" class="view" aria-label="Udostępnij trasy">
-    <div class="page">
-      <h1>Udostępnij trasy</h1>
-      <!-- trasa otwarta z linku SMS/WhatsApp: tylko tutaj, nigdy na głównej mapie -->
-      <section id="recv-card" class="card recv-card" hidden aria-labelledby="recv-title">
-        <h2 id="recv-title">Otrzymana trasa</h2>
-        <p id="shared-info" class="shared-info"></p>
-        <div id="recv-map" class="recv-map" role="img" aria-label="Mapa z otrzymaną trasą"></div>
-        <div class="row-btns">
-          <button id="shared-save" class="del-btn share-go" type="button">Zapisz w moich trasach</button>
-          <button id="shared-close" class="ghost" type="button">Usuń</button>
-        </div>
-        <p class="fine">Otrzymana trasa nie trafia na Twoją mapę ani do statystyk, dopóki jej nie zapiszesz.</p>
-      </section>
-      <p id="st-msg" class="fine" role="status"></p>
-      <p class="fine">Wybierz dzień. SMS i WhatsApp wysyłają opis z linkiem: odbiorca zobaczy trasę na mapie, także bez tej aplikacji. „Więcej…” to obraz mapy, plik GPX i kopiowanie linku.</p>
-      <p id="st-empty" class="empty" hidden>Nie masz jeszcze nagranych tras do udostępnienia.</p>
-      <ul id="share-days" class="share-days"></ul>
-    </div>
-  </section>
-
-  <!-- 4. STATYSTYKI: KILOMETRY TYGODNIOWO I MIESIĘCZNIE -->
-  <section id="view-stats" class="view" aria-label="Statystyki">
-    <div class="page">
-      <h1>Statystyki</h1>
-      <div class="seg" role="tablist" aria-label="Okres">
-        <button type="button" role="tab" id="per-week" aria-selected="true">Tygodnie</button>
-        <button type="button" role="tab" id="per-month" aria-selected="false">Miesiące</button>
-      </div>
-      <div class="tiles">
-        <div class="tile"><b id="ps-cur">0 km</b><span id="ps-cur-l">ten tydzień</span></div>
-        <div class="tile"><b id="ps-prev">0 km</b><span id="ps-prev-l">poprzedni tydzień</span></div>
-        <div class="tile"><b id="ps-avg">0 km</b><span id="ps-avg-l">średnio (12 tyg.)</span></div>
-      </div>
-      <p id="ps-delta" class="delta"></p>
-
-      <section class="card chart-card" aria-labelledby="chart-title">
-        <h2 id="chart-title">Kilometry w ostatnich 12 tygodniach</h2>
-        <div id="chart" class="chart"></div>
-        <div id="chart-tip" class="chart-tip" role="status" aria-live="polite" hidden></div>
-        <details class="chart-table">
-          <summary>Pokaż tabelę</summary>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th scope="col" id="th-period">Tydzień</th><th scope="col">Km</th><th scope="col">Trasy</th><th scope="col">Nowe ulice</th></tr></thead>
-              <tbody id="chart-tbody"></tbody>
-            </table>
-          </div>
-        </details>
-      </section>
-
-      <div class="tiles">
-        <div class="tile"><b id="ps-best">0 km</b><span id="ps-best-l">najlepszy tydzień</span></div>
-        <div class="tile"><b id="ps-total">0 km</b><span>łącznie</span></div>
-        <div class="tile"><b id="ps-longest">0 km</b><span>najdłuższa trasa</span></div>
-      </div>
-      <p class="fine">Kilometry trasy liczą się w dniu, w którym zaczęła się trasa. Tydzień zaczyna się w poniedziałek. Przerwy w nagrywaniu się nie liczą.</p>
-    </div>
-  </section>
-
-  <!-- 5. SZCZEGÓŁY MIEJSCOWOŚCI -->
-  <section id="view-town" class="view" aria-label="Szczegóły miejscowości">
-    <div class="page">
-      <div class="town-head">
-        <button id="btn-back" class="icon-btn" type="button" aria-label="Wróć do listy miejscowości">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <div>
-          <h1 id="d-name">—</h1>
-          <span class="sub" id="d-sub"></span>
-        </div>
-      </div>
-
-      <div class="card summary">
-        <svg class="ring" viewBox="0 0 96 96" role="img" id="d-ring" aria-label="Postęp">
-          <circle cx="48" cy="48" r="40" class="ring-bg"/>
-          <circle cx="48" cy="48" r="40" class="ring-fg" id="d-ring-fg" stroke-dasharray="0 252" transform="rotate(-90 48 48)"/>
-          <text x="48" y="54" text-anchor="middle" id="d-ring-txt">?</text>
-        </svg>
-        <div class="grid2">
-          <div><b id="d-streets">0</b><span>ulic przejechanych</span></div>
-          <div><b id="d-total">?</b><span>ulic w granicach</span></div>
-          <div><b id="d-km">0 km</b><span>przejechane</span></div>
-          <div><b id="d-trips">0</b><span>przejazdów</span></div>
-        </div>
-      </div>
-      <div class="row-btns">
-        <button id="btn-count" class="ghost" type="button">Policz wszystkie ulice</button>
-        <button id="btn-show" class="ghost" type="button">Pokaż na mapie</button>
-      </div>
-      <p id="d-area" class="fine"></p>
-
-      <section id="d-map-card" class="card dmap-card" hidden aria-labelledby="d-map-title">
-        <h2 id="d-map-title">Mapa osiedli</h2>
-        <div id="d-map" class="d-map" role="img" aria-label="Mapa osiedli pokolorowana według procentu przejechanych ulic. Te same dane są na liście poniżej."></div>
-        <ul id="d-legend" class="legend" aria-label="Legenda"></ul>
-        <p id="d-map-note" class="fine"></p>
-      </section>
-
-      <div class="seg" role="tablist">
-        <button type="button" role="tab" id="tab-streets" aria-selected="true">Ulice</button>
-        <button type="button" role="tab" id="tab-trips" aria-selected="false">Historia przejazdów</button>
-      </div>
-      <ul id="d-list" class="card list"></ul>
-    </div>
-  </section>
 </main>
-
-<div id="share-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-title">
-  <div class="modal-box">
-    <div class="ns-head">
-      <h2 id="share-title">Udostępnij trasy z dnia</h2>
-      <button id="share-close" class="q-clear" type="button" aria-label="Zamknij">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <canvas id="share-canvas" class="share-canvas" width="1080" height="1350" role="img" aria-label="Podgląd obrazu: mapa z trasami dnia i podsumowanie"></canvas>
-    <p id="share-text" class="share-text"></p>
-    <label class="check"><input type="checkbox" id="share-gpx"> Dołącz plik GPX (do otwarcia w innych aplikacjach map)</label>
-    <a id="share-sms" class="sms-btn" href="sms:">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
-      Wyślij SMS z linkiem do trasy
-    </a>
-    <a id="share-wa" class="sms-btn wa-btn" href="https://wa.me/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8-.4 1.5c-3.6.3-7.4-3.5-7.1-7.1l1.5-.4.8 1.8z"/></svg>
-      Wyślij przez WhatsApp
-    </a>
-    <div class="row-btns">
-      <button id="share-go" class="ghost" type="button">Inne aplikacje…</button>
-      <button id="share-copy" class="ghost" type="button">Kopiuj link</button>
-      <button id="share-save" class="ghost" type="button">Zapisz obraz</button>
-    </div>
-    <p class="fine">Odbiorca otworzy link w przeglądarce i zobaczy trasę na mapie, także bez tej aplikacji. Trasa jest zapisana w samym linku, nie na żadnym serwerze. Obraz mapy do WhatsAppa wyślesz przez „Inne aplikacje…”.</p>
-    <p id="share-hint" class="fine" role="status"></p>
-  </div>
-</div>
-
-<nav class="tabbar" aria-label="Główne">
-  <button type="button" data-view="view-map" class="on">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
-  <button type="button" data-view="view-towns">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Miejscowości</button>
-  <button type="button" data-view="view-streets">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Ulice</button>
-  <button type="button" data-view="view-sharetab">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Udostępnij</button>
-  <button type="button" data-view="view-stats">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statystyki</button>
-</nav>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>

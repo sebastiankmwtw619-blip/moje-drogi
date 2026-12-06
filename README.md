@@ -1,30 +1,26 @@
 # Moje Drogi
 
-Aplikacja w przeglądarce telefonu (PWA). Nagrywa trasy z GPS, rysuje przejechane drogi na mapie OpenStreetMap i liczy, ile ulic w każdej miejscowości już przejechałeś.
+Aplikacja w przeglądarce (PWA), na telefonie i na komputerze. Mapa OpenStreetMap z Twoją pozycją, wyszukiwanie adresów w całej Polsce i nawigacja głosowa po polsku najkrótszą drogą samochodem.
 
-## Ekrany
-1. **Mapa**: wszystkie przejechane trasy na niebiesko, bieżąca na pomarańczowo, przerywany okrąg 120 km wokół Krakowa i przycisk nagrywania.
-   Wyszukiwarka znajduje dokładne adresy w całej Polsce. Po wybraniu adresu „Wyznacz trasę” i „Start” włączają nawigację w aplikacji: manewr na górze ekranu, komunikaty głosowe po polsku, czas przyjazdu i automatyczne wyznaczanie nowej trasy po zjechaniu z obecnej.
-2. **Miejscowości**: lista miejscowości z liczbą ulic, kilometrami i datą ostatniego przejazdu. Tu jest też import plików GPX i kopia zapasowa.
-3. **Statystyki**: wybrana miejscowość z procentem przejechanych ulic (po kliknięciu „Policz wszystkie ulice”), listą ulic (przejechane i jeszcze nie) oraz historią przejazdów.
+## Co jest na ekranie
+- **Mapa**: Twoja pozycja jako strzałka (kierunek jazdy, a na postoju kompas, jeśli przeglądarka go podaje). Przyciski: śledzenie pozycji, widok **3D / 2D**, tryb mapy (auto, ciemna, jasna), mapa na cały ekran.
+- **Wyszukiwarka**: podczas pisania podpowiada adresy, ulice i miejscowości w Polsce (np. „Floriańska 15 Kraków”); bliższe wyniki są wyżej.
+- **Nawigacja**: „Nawiguj do adresu” → wybierz adres → „Wyznacz trasę” → „Start”. Manewr na górze ekranu, komunikaty głosowe, czas przyjazdu i nowa trasa po zjechaniu z obecnej. Ekran nie gaśnie podczas nawigacji.
 
 ## Jak to działa
-- Pozycja GPS jest zapisywana co najmniej co 8 m. Odczyty z dokładnością gorszą niż ±35 m są pomijane.
-- Po zakończeniu trasy co ~200 m aplikacja pyta Nominatim (OpenStreetMap) o ulicę i miejscowość, najwyżej 1 zapytanie na sekundę. Długa trasa (100 km) rozpoznaje się ok. 10 minut, gdy aplikacja jest otwarta. Wyniki zostają w pamięci, więc ponowne przejazdy tą samą drogą idą szybko.
-- „Policz wszystkie ulice” pobiera z Overpass API listę nazwanych ulic w granicach administracyjnych miejscowości. Aplikacja zawsze pokazuje, w jakich granicach liczyła.
-- Trasy do nawigacji wyznacza Valhalla (serwer tras OpenStreetMap prowadzony przez FOSSGIS), więc nawigacja wymaga internetu. Wyznaczana jest najkrótsza droga samochodem (nie najszybsza). Serwer dostaje tylko punkt startu i celu.
-- Wszystkie dane są tylko na telefonie (IndexedDB). Kopia zapasowa to plik `.json`.
+- Adresy wyszukuje Photon (geokoder OpenStreetMap). Serwer dostaje tylko wpisany tekst i przybliżoną pozycję (żeby bliższe wyniki były wyżej).
+- Trasy wyznacza Valhalla (serwer tras OpenStreetMap prowadzony przez FOSSGIS): najkrótsza droga samochodem, nie najszybsza. Serwer dostaje tylko punkt startu i celu.
+- Widok 3D to efekt CSS na mapie Leaflet: mapa jest pochylona i obrócona w kierunku jazdy, gdy śledzi Twoją pozycję.
+- Aplikacja niczego nie zapisuje poza ustawieniami (tryb mapy, 3D/2D, wyciszenie) w pamięci przeglądarki.
 
 ## Uruchomienie
-GPS w przeglądarce działa tylko na stronach **https://**. Najprościej:
-- **Netlify Drop**: wejdź na app.netlify.com/drop i przeciągnij folder `moje-drogi`. Dostaniesz adres https.
-- **GitHub Pages**: wrzuć pliki do repozytorium i włącz Pages.
+Lokalizacja w przeglądarce działa tylko na stronach **https://**. Aplikacja jest na GitHub Pages: każde wysłanie na gałąź `main` publikuje nową wersję. Przy każdej zmianie podnieś numer `CACHE` w `sw.js`.
 
-Potem otwórz adres na telefonie i wybierz „Dodaj do ekranu głównego”.
+Na telefonie otwórz adres i wybierz „Dodaj do ekranu głównego”.
 
 Test na komputerze: `python3 -m http.server 8000` w tym folderze, potem http://localhost:8000.
 
 ## Ograniczenia
-- Mapa podczas nawigacji jest zawsze skierowana na północ (nie obraca się z kierunkiem jazdy).
-- Przeglądarka przestaje nagrywać GPS, gdy ekran zgaśnie albo przełączysz aplikację. Aplikacja trzyma ekran włączony podczas nagrywania, więc najlepiej mieć telefon w uchwycie z otwartą aplikacją.
-- Kilometry w miejscowości sumują wszystkie przejazdy, więc ta sama droga przejechana dwa razy liczy się podwójnie. Unikalne są ulice.
+- Wyszukiwanie i wyznaczanie trasy wymagają internetu.
+- Przeglądarka przestaje podawać pozycję, gdy ekran zgaśnie albo przełączysz aplikację, więc podczas nawigacji trzymaj telefon w uchwycie z otwartą aplikacją.
+- Safari na iPhonie nie podaje kompasu bez osobnej zgody, więc na postoju strzałka pokazuje ostatni kierunek jazdy albo północ.
